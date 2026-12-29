@@ -3,6 +3,10 @@ import { env } from './env';
 
 let memoryServer: { stop: () => Promise<boolean | void> } | null = null;
 
+export function isUsingMemoryDb(): boolean {
+  return memoryServer !== null;
+}
+
 export async function connectDatabase(): Promise<void> {
   if (mongoose.connection.readyState === 1) return;
 
